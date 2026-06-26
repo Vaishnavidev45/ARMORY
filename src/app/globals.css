@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --arctic-powder: #F1F6F4;
+  --forsythia: #FFC801;
+  --nocturnal: #114C5A;
+  --mystic-mint: #D9E8E2;
+  --deep-saffron: #FF9932;
+  --oceanic-noir: #172B36;
+
+  /* Motion timing */
+  --dur-micro: 175ms;
+  --dur-layout: 350ms;
+  --ease-micro-out: cubic-bezier(0.0, 0.0, 0.2, 1);
+  --ease-layout-inout: cubic-bezier(0.4, 0.0, 0.2, 1);
+
+  /* Orchestration delays */
+  --delay-0: 0ms;
+  --delay-1: 80ms;
+  --delay-2: 160ms;
+  --delay-3: 240ms;
+  --delay-4: 320ms;
+  --delay-5: 400ms;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: var(--oceanic-noir);
+  color: var(--arctic-powder);
+  overflow-x: hidden;
+}
+
+/* Reveal animation classes */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--dur-layout) var(--ease-layout-inout),
+              transform var(--dur-layout) var(--ease-layout-inout);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition: opacity var(--dur-layout) var(--ease-layout-inout),
+              transform var(--dur-layout) var(--ease-layout-inout);
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Stagger delays */
+.delay-1 { transition-delay: 80ms; }
+.delay-2 { transition-delay: 160ms; }
+.delay-3 { transition-delay: 240ms; }
+.delay-4 { transition-delay: 320ms; }
+.delay-5 { transition-delay: 400ms; }
+
+/* Sharp hairline borders matching demo aesthetic */
+.hairline {
+  border: 1px solid rgba(241, 246, 244, 0.08);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--oceanic-noir); }
+::-webkit-scrollbar-thumb { background: var(--nocturnal); }
+
+/* Selection */
+::selection {
+  background: var(--forsythia);
+  color: var(--oceanic-noir);
+}
